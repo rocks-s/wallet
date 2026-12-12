@@ -41,7 +41,7 @@ docker.down:
 #	                | background=yes [log=(no|yes)] )]
 
 docker.up: docker.down
-	docker compose up --build \
+	docker compose up --build --scale app=2 \
 		$(if $(call eq,$(background),yes),-d,--abort-on-container-exit)
 ifeq ($(background),yes)
 ifeq ($(log),yes)
